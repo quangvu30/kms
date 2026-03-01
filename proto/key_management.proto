@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package keymanagement;
+
+option go_package = "kms/proto/keymanagement";
+
+// KeyManagementService provides key generation and management operations
+service KeyManagementService {
+  // GenerateKey generates a new cryptographic key
+  rpc GenerateKey(GenerateKeyRequest) returns (GenerateKeyResponse);
+  
+  // GetKey retrieves a key by ID
+  rpc GetKey(GetKeyRequest) returns (GetKeyResponse);
+  
+  // GetLatestKey retrieves the latest key of a specific type
+  rpc GetLatestKey(GetLatestKeyRequest) returns (GetKeyResponse);
+}
+
+// KeyType represents the type of cryptographic key
+enum KeyType {
+  KEY_TYPE_UNSPECIFIED = 0;
+  KEY_TYPE_ECDSA = 1;
+  KEY_TYPE_ECDH = 2;
+}
+
+// GenerateKeyRequest contains parameters for key generation
+message GenerateKeyRequest {
+  KeyType key_type = 1;
+  string created_by = 2;
+}
+
+// GenerateKeyResponse contains the generated key information
+message GenerateKeyResponse {
+  string id = 1;
+  string type = 2;
+  string public_key = 3;
+  int32 version = 4;
+  string created_at = 5;
+  string created_by = 6;
+}
+
+// GetKeyRequest contains the key ID to retrieve
+message GetKeyRequest {
+  string id = 1;
+}
+
+// GetLatestKeyRequest contains the key type to retrieve
+message GetLatestKeyRequest {
+  string key_type = 1;
+}
+
+// GetKeyResponse contains the key information
+message GetKeyResponse {
+  string id = 1;
+  string type = 2;
+  string public_key = 3;
+  int32 version = 4;
+  string created_at = 5;
+  string created_by = 6;
+  string updated_at = 7;
+  string updated_by = 8;
+}
